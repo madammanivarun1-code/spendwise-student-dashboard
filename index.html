@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>SpendWise | Student Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="shell top-inner">
+    <a class="brand" href="#dashboard"><span class="mark">S</span> SpendWise</a>
+    <nav aria-label="Main navigation"><a href="#dashboard">Dashboard</a><a href="#history">History</a></nav>
+  </div></header>
+  <main class="shell" id="dashboard">
+    <div class="intro"><div><p class="eyebrow">STUDENT FINANCE</p><h1>Money dashboard</h1><p class="muted">A clear view of your monthly spending.</p></div>
+      <label class="month">Viewing month <input id="month" type="month" required></label></div>
+    <section class="stats" aria-label="Monthly summary">
+      <article class="stat budget"><span>Monthly budget</span><strong id="budget">₹0</strong><button id="setBudget" class="link">Edit budget</button></article>
+      <article class="stat"><span>Total spent</span><strong id="spent">₹0</strong><small id="count">0 expenses</small></article>
+      <article class="stat"><span>Remaining</span><strong id="remaining">₹0</strong><small id="balanceNote">Within budget</small></article>
+    </section>
+    <section class="panel progress-panel"><div class="row"><h2>Budget usage</h2><span id="percent">0%</span></div>
+      <div class="track" role="progressbar" aria-label="Budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div>
+    </section>
+    <div class="columns">
+      <section class="panel"><p class="eyebrow">RECORD</p><h2 id="formTitle">Add an expense</h2>
+        <form id="expenseForm">
+          <label>Description <input id="description" maxlength="80" placeholder="e.g. Campus lunch" required></label>
+          <div class="form-grid"><label>Amount (₹) <input id="amount" type="number" min="0.01" max="10000000" step="0.01" placeholder="150" required></label>
+          <label>Category <select id="category"></select></label></div>
+          <label>Date <input id="date" type="date" required></label>
+          <div class="actions"><button class="primary" type="submit" id="submit">Add expense</button><button type="button" id="cancel" hidden>Cancel</button></div>
+        </form>
+      </section>
+      <section class="panel"><p class="eyebrow">BREAKDOWN</p><h2>Spending by category</h2>
+        <div id="chart" class="donut" role="img" aria-label="No expenses"><div><small>Total</small><strong id="chartTotal">₹0</strong></div></div>
+        <div id="legend" class="legend"></div>
+      </section>
+    </div>
+    <section class="panel history" id="history"><div class="row"><div><p class="eyebrow">RECORDS</p><h2>Expense history</h2></div>
+      <label class="filter">Category <select id="filter"><option value="">All categories</option></select></label></div>
+      <div id="entries"></div>
+    </section>
+    <p id="message" role="status" aria-live="polite"></p>
+    <footer>SpendWise · Student dashboard · Data stays in this browser.</footer>
+  </main>
+  <dialog id="budgetDialog"><form id="budgetForm"><h2>Set monthly budget</h2><label>Budget (₹)<input id="budgetInput" type="number" min="0" max="10000000" step="0.01" required></label>
+    <div class="actions"><button class="primary" type="submit">Save budget</button><button type="button" id="closeBudget">Cancel</button></div></form></dialog>
+</body>
+</html>
