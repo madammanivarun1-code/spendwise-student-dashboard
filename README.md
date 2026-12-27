@@ -1,6 +1,6 @@
 # SpendWise Student Dashboard
 
-A responsive expense tracker for students, built with HTML, CSS and JavaScript. Its midnight-black, cobalt-blue glass theme is shared by the web and Android versions.
+A responsive expense tracker for students, built with HTML, CSS and JavaScript. Its charcoal and lime theme, subtle pixel pattern and budget status colours are shared by the web and Android versions.
 
 ## Features
 

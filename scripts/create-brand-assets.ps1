@@ -26,7 +26,9 @@ function Draw-SpendWiseMark($graphics, [float]$left, [float]$top, [float]$size) 
     $path.AddBezier(46,50,42,49,42,42,47,42)
     $path.AddLine(47,42,70,42)
     $path.CloseFigure()
-    $graphics.FillPath([System.Drawing.Brushes]::White, $path)
+    $brush = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml('#0E1116'))
+    $graphics.FillPath($brush, $path)
+    $brush.Dispose()
     $path.Dispose()
     $graphics.Restore($saved)
 }
@@ -36,7 +38,7 @@ function Save-SpendWiseIcon([string]$file, [int]$size, [bool]$transparent) {
     $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
     $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
     if ($transparent) { $graphics.Clear([System.Drawing.Color]::Transparent) }
-    else { $graphics.Clear([System.Drawing.ColorTranslator]::FromHtml('#3156E3')) }
+    else { $graphics.Clear([System.Drawing.ColorTranslator]::FromHtml('#C6F432')) }
     Draw-SpendWiseMark $graphics 0 0 $size
     $bitmap.Save($file, [System.Drawing.Imaging.ImageFormat]::Png)
     $graphics.Dispose()
@@ -59,7 +61,7 @@ foreach ($file in Get-ChildItem -LiteralPath $res -Recurse -File -Filter 'splash
     $bitmap = New-Object System.Drawing.Bitmap($width, $height)
     $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
     $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
-    $graphics.Clear([System.Drawing.ColorTranslator]::FromHtml('#3156E3'))
+    $graphics.Clear([System.Drawing.ColorTranslator]::FromHtml('#C6F432'))
     $size = [float]([Math]::Min($width, $height) * 0.35)
     Draw-SpendWiseMark $graphics (($width-$size)/2) (($height-$size)/2) $size
     $bitmap.Save($file.FullName, [System.Drawing.Imaging.ImageFormat]::Png)

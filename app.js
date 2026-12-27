@@ -1,8 +1,8 @@
 "use strict";
 
 const categories = [
-  ["Food", "#238166"], ["Travel", "#5285bf"], ["Education", "#b47b38"],
-  ["Shopping", "#8b70b5"], ["Bills", "#cb6e77"], ["Other", "#839187"]
+  ["Food", "#C6F432"], ["Travel", "#38BDF8"], ["Education", "#F472B6"],
+  ["Shopping", "#FB923C"], ["Bills", "#A78BFA"], ["Other", "#2DD4BF"]
 ];
 const $ = id => document.getElementById(id);
 const money = new Intl.NumberFormat("en-IN", {style:"currency", currency:"INR", maximumFractionDigits:2, minimumFractionDigits:0});
@@ -30,6 +30,10 @@ function make(tag, text, className) {
 }
 function id() { return Date.now().toString(36) + Math.random().toString(36).slice(2,9); }
 function round(n) { return Math.round(n * 100) / 100; }
+function budgetStatus(spent, budget) {
+  if (spent > budget) return "over";
+  return budget > 0 && spent / budget >= 0.75 ? "warning" : "normal";
+}
 function monthRows() { return state.expenses.filter(e => e.date.slice(0,7) === $("month").value); }
 function resetForm() {
   editing = null;
@@ -44,15 +48,21 @@ function render() {
   const budget = Number(state.budgets[$("month").value] || 0);
   const spent = round(rows.reduce((sum,e) => sum + Number(e.amount),0));
   const remaining = round(budget - spent);
-  const pct = budget ? Math.round(spent / budget * 100) : 0;
+  const usage = budget > 0 ? spent / budget : 0;
+  const status = budgetStatus(spent, budget);
+  const pct = budget ? Math.round(usage * 100) : 0;
+  $("remaining").closest(".stat").dataset.status = status;
+  document.querySelector(".progress-panel").dataset.status = status;
   $("budget").textContent = money.format(budget);
   $("spent").textContent = money.format(spent);
   $("remaining").textContent = money.format(remaining);
   $("count").textContent = rows.length + (rows.length === 1 ? " expense" : " expenses");
-  $("balanceNote").textContent = remaining < 0 ? "Over budget" : budget ? "Within budget" : "Set a budget to begin";
+  $("balanceNote").textContent = status === "over" ? "Over budget" : status === "warning" ? "Near budget limit" : budget ? "Within budget" : "Set a budget to begin";
   $("percent").textContent = budget ? pct + "%" : "No budget set";
-  $("bar").style.width = Math.min(pct,100) + "%";
-  document.querySelector(".track").setAttribute("aria-valuenow", Math.min(pct,100));
+  const barPercent = !budget && spent > 0 ? 100 : Math.min(pct,100);
+  $("bar").style.width = barPercent + "%";
+  document.querySelector(".track").setAttribute("aria-valuenow", barPercent);
+  document.querySelector(".track").setAttribute("aria-valuetext", status === "over" ? "Over budget" : budget ? pct + "% used" : "No budget set");
   $("chartTotal").textContent = money.format(spent);
   let cursor = 0;
   const slices = [];
